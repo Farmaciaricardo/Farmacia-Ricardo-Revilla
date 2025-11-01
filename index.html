@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farmacia Ricardo Revilla | Bilbao</title>
+
+  <!-- SEO y visibilidad local -->
+  <meta name="description" content="Farmacia Ricardo Revilla en Bilbao. Abierta 365 días al año, de 9:00 a 22:00. Servicios farmacéuticos, dermocosmética, nutrición y atención personalizada." />
+  <meta name="keywords" content="farmacia Bilbao, Farmacia Ricardo Revilla, farmacia 24h Bilbao, dermocosmética, SPD, fórmulas magistrales, nutrición, atención farmacéutica, tensión arterial" />
+  <meta name="author" content="Farmacia Ricardo Revilla" />
+  <link rel="icon" href="images/favicon.png" type="image/png">
+
+  <style>
+    :root {
+      --verde-fondo: #f6faef;
+      --verde-principal: #1A8C3A;
+      --verde-slogan: #4CAF50;
+      --verde-tenue: #e6f8eb;
+      --verde-boton: #3a9c46;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      color: #333;
+      background-color: var(--verde-fondo);
+      background-image: url("images/fondo.png");
+      background-repeat: repeat;
+      background-size: auto;
+      background-position: top left;
+      background-attachment: fixed;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: linear-gradient(to bottom, var(--verde-tenue), #ffffff);
+      text-align: center;
+      padding: 1.5rem 1rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      z-index: 1000;
+    }
+
+    .logo-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+    }
+
+    .logo-title svg {
+      width: 75px;
+      height: 75px;
+      fill: var(--verde-principal);
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      color: var(--verde-principal);
+      margin: 0;
+    }
+
+    .subfrase {
+      font-size: 1.3rem;
+      color: var(--verde-slogan);
+      margin-top: 0.6rem;
+      font-style: italic;
+    }
+
+    main {
+      padding-top: 220px;
+    }
+
+    .galeria {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      padding: 2rem;
+      background: transparent;
+      margin: 1rem auto;
+      max-width: 1300px;
+    }
+
+    .fachada,
+    .carrusel {
+      flex: 1 1 45%;
+      max-width: 600px;
+    }
+
+    .fachada img,
+    .carrusel img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .carrusel {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .carrusel img {
+      display: none;
+    }
+
+    .carrusel img.active {
+      display: block;
+      animation: fade 1s ease-in-out;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .servicios-form {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      padding: 2rem;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .servicios,
+    .formulario {
+      flex: 1 1 450px;
+      background: rgba(230, 248, 235, 0.9);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    h3 {
+      color: var(--verde-principal);
+      border-bottom: 2px solid var(--verde-principal);
+      display: inline-block;
+      padding-bottom: 4px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      font-weight: bold;
+    }
+
+    ul li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #d6ecdc;
+    }
+
+    ul li::before {
+      content: "– ";
+      color: var(--verde-principal);
+      font-weight: bold;
+      margin-right: 5px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid #cde5d1;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    button {
+      background: var(--verde-principal);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.8rem 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #167a33;
+    }
+
+    .contacto {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 2rem;
+      margin-top: 2rem;
+      border-radius: 8px;
+    }
+
+    .contacto a {
+      color: var(--verde-principal);
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .google-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--verde-boton);
+      color: #ffffff !important;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .google-link:hover {
+      background: #2f823b;
+    }
+
+    .google-link svg {
+      width: 20px;
+      height: 20px;
+      fill: white;
+    }
+
+    iframe {
+      border: 0;
+      border-radius: 8px;
+      margin-top: 1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 20px;
+      bottom: 25px;
+      background: #25d366;
+      color: #fff;
+      border-radius: 50px;
+      padding: 10px 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .whatsapp-float:hover {
+      background: #1eb854;
+    }
+
+    @media (max-width: 768px) {
+      .servicios-form {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .whatsapp-float {
+        right: 10px;
+        bottom: 15px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+
+<body>
+  <header>
+    <div class="logo-title">
+      <svg viewBox="0 0 100 100">
+        <rect x="36" y="0" width="28" height="100" rx="6" />
+        <rect x="0" y="36" width="100" height="28" rx="6" />
+      </svg>
+      <h1>Farmacia Ricardo Revilla</h1>
+    </div>
+    <p class="subfrase">Cuidando de Bilbao los 365 días, de 9:00 a 22:00.</p>
+  </header>
+
+  <main>
+    <div class="galeria">
+      <div class="fachada">
+        <img src="images/fachada.jpg" alt="Fachada Farmacia Ricardo Revilla" />
+      </div>
+      <div class="carrusel">
+        <img src="images/mostrador.jpg" class="active" alt="Mostrador Farmacia Ricardo Revilla">
+        <img src="images/exposicion 1.jpg" alt="Exposición interior Farmacia Ricardo Revilla">
+        <img src="images/exposicion 2.jpg" alt="Exposición de productos Farmacia Ricardo Revilla">
+        <img src="images/exposicion 3.jpg" alt="Zona dermocosmética Farmacia Ricardo Revilla">
+        <img src="images/atencion.jpg" alt="Atención personalizada Farmacia Ricardo Revilla">
+      </div>
+    </div>
+
+    <div class="servicios-form">
+      <div class="servicios">
+        <h3>Servicios</h3>
+        <ul>
+          <li>Sistemas Personalizados de Dosificación (SPD)</li>
+          <li>Medición de tensión arterial, glucosa y perfil lipídico completo</li>
+          <li>Asesoramiento nutricional</li>
+          <li>Asesoramiento dermocosmético</li>
+          <li>Elaboración de fórmulas magistrales</li>
+          <li>Atención farmacéutica personalizada</li>
+        </ul>
+      </div>
+      <div class="formulario">
+        <h3>Formulario de contacto</h3>
+        <form action="mailto:farmacia.revillaortueta@gmail.com" method="post" enctype="text/plain">
+          <input type="text" name="nombre" placeholder="Tu nombre" required />
+          <input type="email" name="email" placeholder="Tu correo electrónico" required />
+          <input type="text" name="asunto" placeholder="Asunto" required />
+          <textarea name="mensaje" rows="5" placeholder="Escribe tu mensaje..." required></textarea>
+          <button type="submit">Enviar consulta</button>
+        </form>
+      </div>
+    </div>
+
+    <section class="contacto">
+      <h3>Contacto</h3>
+      <p>C/ Doctor Félix Landín nº4, 48012 Bilbao, Bizkaia</p>
+      <p>Teléfono: <a href="tel:944271685">944 271 685</a></p>
+      <p>Email: <a href="mailto:farmacia.revillaortueta@gmail.com">farmacia.revillaortueta@gmail.com</a></p>
+      <p>
+        <a href="https://www.google.com/search?q=Farmacia+Ricardo+Revilla&stick=H4sIAAAAAAAA_-NgU1IxqEgxSTU1MEpJTrY0SzVITbIyqDC2NEs0MDA2TUyxSDUxTzFcxCrhlliUm5icmagQlJmcWJSSrxCUWpaZk5MIAJ4n92lDAAAA&hl=es"
+           target="_blank" class="google-link">
+           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
+           Ver perfil en Google
+        </a>
+      </p>
+
+      <!-- Mapa embebido -->
+      <iframe 
+        src="https://www.google.com/maps?q=Farmacia+Ricardo+Revilla,+Bilbao&output=embed"
+        width="100%" height="300" allowfullscreen="" loading="lazy"></iframe>
+
+      <p style="margin-top:1.5rem;font-size:1.1rem;color:#2e7032;">
+        Visítanos en el corazón de Bilbao. ¡Estamos aquí para ayudarte!
+      </p>
+    </section>
+  </main>
+
+  <a href="https://wa.me/34747497893?text=%C2%BFEn%20qu%C3%A9%20podemos%20ayudarte%3F" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i> ¿En qué podemos ayudarte?
+  </a>
+
+  <script>
+    let index = 0;
+    const slides = document.querySelectorAll('.carrusel img');
+    setInterval(() => {
+      slides[index].classList.remove('active');
+      index = (index + 1) % slides.length;
+      slides[index].classList.add('active');
+    }, 5000);
+  </script>
+</body>
+</html>
